@@ -10,4 +10,5 @@ Apple WLOC = type=http-response,pattern=^https?:\/\/gs-loc(-cn)?\.apple\.com\/cl
 WLOC Settings = type=http-request,pattern=^https?:\/\/gs-loc(-cn)?\.apple\.com\/wloc-settings\/save,requires-body=0,max-size=0,timeout=10,script-path=https://raw.githubusercontent.com/Kiki-apple/wloc/refs/heads/main/dist/wloc-settings.js
 
 [MITM]
+enable=true
 hostname = %APPEND% gs-loc.apple.com, gs-loc-cn.apple.com
