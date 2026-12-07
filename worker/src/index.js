@@ -8,6 +8,10 @@ app.get("/", (c) => {
   return c.html(getPageHtml());
 });
 
+// Public script endpoints for clients that cannot fetch private/restricted GitHub raw URLs.
+app.get("/assets/wloc.js", async (c) => fetch("https://raw.githubusercontent.com/bear27dream/wloc/main/dist/wloc.js"));
+app.get("/assets/wloc-settings.js", async (c) => fetch("https://raw.githubusercontent.com/bear27dream/wloc/main/dist/wloc-settings.js"));
+
 // 地图链接解析: 供快捷指令调用。
 // GET /api/parse?u=<链接>&format=json&cs=<gcj|none>
 //   返回 {lat, lon, name}; 高德/苹果地图(中国大陆均为 GCJ-02)自动转 WGS84; 境外坐标自动跳过(out_of_china)。cs=none 可强制不转换。
